@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS-SRV-LINUX-GENERAL — Linux Server Security | CyberSparring</title>
+  <meta name="description" content="CS-SRV-LINUX-GENERAL — Linux Server Security — materiały szkoleniowe CyberSparring.">
+  <link rel="canonical" href="https://cybersparring.eu/docs/scenarios/CS-SRV-LINUX-GENERAL.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../docs/document.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CS-SRV-LINUX-GENERAL — Linux Server Security", "description": "CS-SRV-LINUX-GENERAL — Linux Server Security — materiały szkoleniowe CyberSparring.", "inLanguage": "pl", "url": "https://cybersparring.eu/docs/scenarios/CS-SRV-LINUX-GENERAL.html", "isBasedOn": "https://github.com/cybersparing/cybersparring-template/blob/main/scenarios/CS-SRV-LINUX-GENERAL.md", "isPartOf": {"@id": "https://cybersparring.eu/#website"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <nav aria-label="Nawigacja dokumentacji">
+    <a href="../../pl/">CyberSparring</a>
+    <a href="../../docs/SCENARIO-CATALOG.html">Scenariusze</a>
+    <a href="https://github.com/cybersparing/cybersparring-template/blob/main/scenarios/CS-SRV-LINUX-GENERAL.md">Źródło w szablonie</a>
+  </nav>
+  <main id="main-content" tabindex="-1">
+<h1>CS-SRV-LINUX-GENERAL — Linux Server Security</h1>
+<p><strong>Poziom:</strong> nieokreślony · <strong>Tryb:</strong> semi-structured · <strong>Wersja scenariusza:</strong> 1.0</p>
+<h2>Cel</h2>
+<p>Ograniczenie powierzchni ataku systemu Linux przy zachowaniu jego wymaganych funkcji.</p>
+<h2>Środowisko</h2>
+<p>Wybierz wspieraną dystrybucję Linux i uruchom ją jako VM BLUE. Ustal z organizatorem wymagane funkcje serwera (np. dostęp administracyjny SSH).</p>
+<h2>Zakres analizy</h2>
+<ul>
+<li>Inwentaryzacja systemu, pakietów, usług i portów</li>
+<li>Aktualizacje i zaufane źródła pakietów</li>
+<li>Konta, grupy, uprawnienia i zasada najmniejszych uprawnień</li>
+<li>Bezpieczeństwo dostępu administracyjnego i uwierzytelniania</li>
+<li>Zapora oraz ograniczenie zbędnych usług</li>
+<li>Uprawnienia plików i ochrona konfiguracji</li>
+<li>Logowanie zdarzeń oraz możliwość odtworzenia konfiguracji</li>
+</ul>
+<h2>Zasady wspólne</h2>
+<p>Obowiązują <a href="../STUDENT-GUIDE.html">instrukcja uczestnika</a> i <a href="../LAB-SETUP.html">standard laboratorium</a>. Zakres testów obejmuje wyłącznie uzgodnione maszyny i usługi. Bez testów destrukcyjnych, zakłócania dostępności i działań poza laboratorium. Organizator ustala harmonogram i sposób oddania pracy.</p>
+<h2>BLUE</h2>
+<p>Zapisz stan początkowy i wymagane funkcje. Przeanalizuj każdy obszar, wybierz uzasadnione zabezpieczenia, wdroż je i zweryfikuj zarówno bezpieczeństwo, jak i zachowanie funkcjonalności. Zapisz zmiany i sposób ich cofnięcia. Nie stosuj mechanicznie wszystkich zaleceń bez uwzględnienia przeznaczenia serwera.</p>
+<h2>RED</h2>
+<p>Niezależnie zweryfikuj uzgodnioną powierzchnię ataku i skuteczność zabezpieczeń możliwych do oceny przy przydzielonym dostępie. Nie zakładaj dostępu administracyjnego. Jeżeli ocena wymaga wglądu w konfigurację, odnotuj ograniczenie lub uzgodnij kontrolowany przegląd konfiguracji w fazie JOINT.</p>
+<h2>JOINT — podsumowanie</h2>
+<p>Porównaj ustalenia, wskaż rozbieżności, skuteczność zabezpieczeń, pozostałe ryzyko oraz rekomendacje.</p>
+<h2>Rezultaty</h2>
+<ul>
+<li><code>common/</code>: opis środowiska, zakres i wymagane funkcje.</li>
+<li><code>blue/</code>: analiza każdego obszaru, stan przed i po zmianach, uzasadnienia oraz dowody weryfikacji.</li>
+<li><code>red/</code>: zakres, metody, wyniki, dowody i ograniczenia niezależnej weryfikacji.</li>
+<li><code>joint/</code>: wspólne ustalenia i rekomendacje.</li>
+</ul>
+<p>Brak zastosowania danego wymagania (N/A) wymaga uzasadnienia. Brak potwierdzenia wyniku należy oznaczyć jako nieweryfikowane. Nie trzeba stosować konkretnego narzędzia, jeśli scenariusz tego nie wymaga.</p>
+<h2>Materiały referencyjne</h2>
+<ul>
+<li>Dokumentacja wybranej dystrybucji i komponentów.</li>
+<li><a href="https://www.cisecurity.org/cis-benchmarks">CIS Benchmarks</a> — dobierz zalecenia do wersji i zastosowania systemu; dostęp może wymagać rejestracji.</li>
+</ul>
+  </main>
+</body>
+</html>

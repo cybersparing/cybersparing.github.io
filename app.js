@@ -22,6 +22,7 @@
   if (scene && !reducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
     let x = 0, y = 0, scheduled = false;
     window.addEventListener('pointermove', event => {
+      if (document.documentElement.dataset.motionPaused === 'true') return;
       x = (event.clientX / innerWidth - .5) * -13;
       y = (event.clientY / innerHeight - .5) * -10;
       if (scheduled) return;
@@ -33,6 +34,9 @@
       });
     }, {passive:true});
   }
+
+  const motionToggle = document.querySelector('[data-motion-toggle]');
+  let paused = false;
 
   const canvas = document.getElementById('impulse-network');
   if (!canvas) return;
@@ -104,7 +108,7 @@
     }
   }
   function render(now=0) {
-    if (!visible || reducedMotion.matches) return;
+    if (!visible || reducedMotion.matches || paused) return;
     if (now-lastFrame < 32) {frameId=requestAnimationFrame(render);return;}
     lastFrame=now;
     ctx.clearRect(0,0,width,height);
@@ -130,11 +134,24 @@
   function start() {
     cancelAnimationFrame(frameId);
     lastFrame=0;
-    if (visible && !reducedMotion.matches) frameId=requestAnimationFrame(render);
+    if (visible && !reducedMotion.matches && !paused) frameId=requestAnimationFrame(render);
     else {ctx.clearRect(0,0,width,height);baseLines();}
   }
   window.addEventListener('resize',()=>{setup();start();},{passive:true});
   document.addEventListener('visibilitychange',()=>{visible=!document.hidden;start();});
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change',start);
+  function updateMotionPreference() {
+    if (motionToggle) motionToggle.hidden = reducedMotion.matches;
+    start();
+  }
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => {
+      paused = !paused;
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      document.documentElement.dataset.motionPaused = String(paused);
+      start();
+    });
+    motionToggle.hidden = reducedMotion.matches;
+  }
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateMotionPreference);
   setup(); start();
 })();

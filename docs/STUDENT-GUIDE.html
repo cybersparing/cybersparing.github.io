@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberSparring — instrukcja uczestnika | CyberSparring</title>
+  <meta name="description" content="CyberSparring — instrukcja uczestnika — materiały szkoleniowe CyberSparring.">
+  <link rel="canonical" href="https://cybersparring.eu/docs/STUDENT-GUIDE.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../docs/document.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CyberSparring — instrukcja uczestnika", "description": "CyberSparring — instrukcja uczestnika — materiały szkoleniowe CyberSparring.", "inLanguage": "pl", "url": "https://cybersparring.eu/docs/STUDENT-GUIDE.html", "isBasedOn": "https://github.com/cybersparing/cybersparring-template/blob/main/STUDENT-GUIDE.md", "isPartOf": {"@id": "https://cybersparring.eu/#website"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <nav aria-label="Nawigacja dokumentacji">
+    <a href="../pl/">CyberSparring</a>
+    <a href="../docs/SCENARIO-CATALOG.html">Scenariusze</a>
+    <a href="https://github.com/cybersparing/cybersparring-template/blob/main/STUDENT-GUIDE.md">Źródło w szablonie</a>
+  </nav>
+  <main id="main-content" tabindex="-1">
+<h1>CyberSparring — instrukcja uczestnika</h1>
+<p>CyberSparring to praktyczna metodyka rozwijania kompetencji cyberbezpieczeństwa przez współpracę dwóch uzupełniających się perspektyw BLUE (ochrona), RED (weryfikacja bezpieczeństwa) i JOINT (wspólna analiza). Role RED i BLUE nie są związane z płcią, tożsamością ani podziałem na dobrych i złych hakerów. Uczestnicy są partnerami. Celem jest poprawa bezpieczeństwa i zdobywanie doświadczenia, nie wyłonienie zwycięzcy.</p>
+<h2>1. Przebieg sparingu</h2>
+<pre><code class="language-mermaid">flowchart TD
+ A[Utwórz prywatne repozytorium] --&gt; B[Wybierz nazwę i zainicjalizuj zespół]
+ B --&gt; C[Przeczytaj scenariusz i przygotuj laboratorium]
+ C --&gt; D[BLUE: przygotowanie i utwardzanie]
+ D --&gt; E[Udostępnienie celu w uzgodnionym zakresie]
+ E --&gt; F[RED: niezależna weryfikacja]
+ F --&gt; G[JOINT: porównanie wyników i rekomendacje]
+ G --&gt; H[Walidacja i eksport dokumentacji]
+ H --&gt; I[Przekazanie pracy]
+</code></pre>
+<p>Kolejność może zostać zmodyfikowana przez scenariusz. Dokumentacja BLUE i RED pozostaje rozdzielona do etapu JOINT, z wyjątkiem uzgodnionych informacji niezbędnych do przeprowadzenia testów.</p>
+<h2>2. Rozpoczęcie pracy</h2>
+<ol>
+<li>Utwórz zespół zgodnie ze scenariuszem i wybierz jego nazwę.</li>
+<li>Utwórz prywatne repozytorium z właściwego szablonu GitHub (<code>Use this template</code>). Nie twórz publicznego forka.</li>
+<li>Sklonuj repozytorium. Uruchom skrypt inicjalizacyjny zgodnie z README szablonu, podając nazwę zespołu, przydzieloną rolę, wspólny identyfikator sesji i identyfikator scenariusza. Skład sekcji wpisz dopiero w lokalnym pliku <code>sklad-sekcji.yaml</code> zgodnie z <a href="https://github.com/cybersparing/cybersparring-template/blob/main/README.md#wsp%C3%B3lny-przegl%C4%85d-i-oddanie">instrukcją oddawania</a>. Identyfikator zespołu powinien zostać wygenerowany automatycznie. Możesz też uzupełnić dane ręcznie zgodnie z README.</li>
+<li>Zapoznaj się ze scenariuszem, zakresem upoważnienia i <a href="LAB-SETUP.html">instrukcją laboratorium</a>.</li>
+<li>Przygotuj środowisko i dokumentację.</li>
+</ol>
+<p>Nie wymyślaj samodzielnie identyfikatora wydarzenia, sekcji ani sparingu. Są to metadane organizacyjne, nie zadanie dydaktyczne.</p>
+<h2>3. Dokumentacja</h2>
+<table>
+<thead>
+<tr>
+<th>Katalog</th>
+<th>Przeznaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>common/</code></td>
+<td>Informacje organizacyjne, uzgodniony zakres, dane dostępowe do laboratorium bez sekretów</td>
+</tr>
+<tr>
+<td><code>blue/</code></td>
+<td>Analiza, decyzje i wyniki BLUE</td>
+</tr>
+<tr>
+<td><code>red/</code></td>
+<td>Hipotezy, testy i wyniki RED</td>
+</tr>
+<tr>
+<td><code>joint/</code></td>
+<td>Wspólne ustalenia i rekomendacje</td>
+</tr>
+</tbody>
+</table>
+<p>Dokumentację prowadź w Markdown, np. w Obsidianie lub VS Code. Zachowaj strukturę właściwego szablonu. Repozytoria BLUE i RED muszą mieć osobną kontrolę dostępu; sam podział katalogów nie zapewnia poufności. Organizator określa sposób połączenia dokumentacji na etapie JOINT.</p>
+<h2>4. BLUE — przygotowanie i ochrona</h2>
+<ul>
+<li>Opisz system, jego przeznaczenie, komponenty i powierzchnię ataku.</li>
+<li>Przeanalizuj wymagania scenariusza oraz istniejące zabezpieczenia.</li>
+<li>Wprowadź uzasadnione zmiany i sprawdź ich skuteczność, zachowując wymagane funkcje systemu.</li>
+<li>Udokumentuj stan początkowy, decyzje, zmiany, dowody i ograniczenia.</li>
+<li>Jeśli scenariusz pozwala na świadome pozostawienie słabości, opisz ją, skutki i możliwe zabezpieczenie w poufnej dokumentacji BLUE. Nie wprowadzaj celowo podatności bez zgody organizatora.</li>
+</ul>
+<h2>5. RED — niezależna weryfikacja</h2>
+<ul>
+<li>Zapoznaj się z zakresem testów i udostępnionym systemem.</li>
+<li>Zaplanuj i przeprowadź dozwolone testy, dokumentując metodę, zakres i wyniki.</li>
+<li>Rozróżniaj hipotezy, potencjalne słabości i potwierdzone ustalenia.</li>
+<li>Oceń konsekwencje i zaproponuj zabezpieczenia.</li>
+</ul>
+<p>Brak wykrytych podatności jest dopuszczalnym wynikiem, jeśli zakres i ograniczenia weryfikacji zostały udokumentowane.</p>
+<h2>6. JOINT — podsumowanie</h2>
+<p>Porównaj wyniki BLUE i RED, omów rozbieżności, oceń skuteczność zabezpieczeń, ustal rekomendacje i wnioski (lessons learned). Nie jest to rywalizacja punktowa. Nie ukrywaj błędów ani nie przypisuj winy uczestnikom.</p>
+<h2>7. Zasady dokumentowania</h2>
+<p>Dla każdego istotnego wymagania podaj: przedmiot analizy, metodę, wynik, dowód, wniosek i ewentualne ograniczenia. Jeżeli wymaganie nie dotyczy systemu, oznacz je jako N/A i uzasadnij. Jeżeli nie udało się go zweryfikować, oznacz jako nieweryfikowane. Nie utożsamiaj braku dowodów podatności z dowodem jej braku.</p>
+<h2>8. Samodzielność i konsultacje</h2>
+<p>Dobór narzędzi, metod i rozwiązań jest częścią zadania. Możesz korzystać z dokumentacji, materiałów edukacyjnych i AI, ale odpowiadasz za poprawność i rozumienie wyników. Nie musisz uzyskiwać akceptacji każdej decyzji technicznej mieszczącej się w zakresie upoważnienia.</p>
+<p>Przed zgłoszeniem pytania przeczytaj scenariusz i instrukcje. Podaj konkretny problem, podjęte próby i kwestię wymagającą wyjaśnienia. Pytania dotyczące dopuszczalności testów wyjaśnij przed ich wykonaniem.</p>
+<h2>9. Bezpieczeństwo i Disclosure</h2>
+<p>Testuj wyłącznie wyraźnie upoważnione cele w uzgodnionym zakresie. Nie testuj hosta, infrastruktury uczelni, innych zespołów ani usług publicznych bez osobnego upoważnienia. Nie wykonuj testów destrukcyjnych ani zakłócających dostępność bez wyraźnej zgody. Używaj danych syntetycznych. Nie publikuj podatnych maszyn, sekretów ani wyników bez zgody. Zgłaszaj ustalenia w uzgodnionym kanale zgodnie z Responsible Disclosure.</p>
+<h2>10. Zakończenie</h2>
+<p>Uzupełnij wymagane pliki, uruchom dostępny walidator, popraw błędy i przygotuj pakiet zgodnie z instrukcją konkretnej wersji szablonu. Przekaż pracę w sposób i terminie określonym przez organizatora. Nie przesyłaj dokumentacji do źródłowego repozytorium szablonu przez Pull Request.</p>
+<hr />
+<p><em>CyberSparring — Learn. Challenge. Defend. Improve.</em></p>
+  </main>
+</body>
+</html>
