@@ -48,6 +48,14 @@ git push -u origin main
 
 No tracking, cookies, third-party fonts, or external JavaScript.
 
+## Training materials
+
+Both landing pages link to the role guides and shared resources. The documents in `docs/` are in Polish and the EN landing page identifies them as such. Each page links to its corresponding Markdown source in the template repository. Update the published HTML when the Markdown source changes.
+
+The landing page alternates the two approved backgrounds per tab on each page load using session storage.
+
+Merge updates that depend on new template documentation only after the corresponding Markdown appears on the template repository’s `main` branch.
+
 ## Accessibility
 
 The animations respect `prefers-reduced-motion`, links show keyboard focus, the language switch and pages have proper labels. The v0.3 audit is preserved in `AUDIT-WCAG-SEO-GEO.md`; the updated v0.7 appearance has **not** been independently certified WCAG 2.2 AA.

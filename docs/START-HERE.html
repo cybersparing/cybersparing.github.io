@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberSparring — rozpoczęcie pracy | CyberSparring</title>
+  <meta name="description" content="CyberSparring — rozpoczęcie pracy — materiały szkoleniowe CyberSparring.">
+  <link rel="canonical" href="https://cybersparring.eu/docs/START-HERE.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../docs/document.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CyberSparring — rozpoczęcie pracy", "description": "CyberSparring — rozpoczęcie pracy — materiały szkoleniowe CyberSparring.", "inLanguage": "pl", "url": "https://cybersparring.eu/docs/START-HERE.html", "isBasedOn": "https://github.com/cybersparing/cybersparring-template/blob/main/START-HERE.md", "isPartOf": {"@id": "https://cybersparring.eu/#website"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <nav aria-label="Nawigacja dokumentacji">
+    <a href="../pl/">CyberSparring</a>
+    <a href="../docs/SCENARIO-CATALOG.html">Scenariusze</a>
+    <a href="https://github.com/cybersparing/cybersparring-template/blob/main/START-HERE.md">Źródło w szablonie</a>
+  </nav>
+  <main id="main-content" tabindex="-1">
+<h1>CyberSparring — rozpoczęcie pracy</h1>
+<p>RED i BLUE to równorzędni partnerzy. Role nie zależą od płci.</p>
+<ol>
+<li>Wybierzcie nazwę zespołu. Utwórzcie osobną prywatną kopię szablonu dla każdej roli.</li>
+<li>Odczytajcie identyfikator sesji i scenariusz podany przez organizatora (nie wymyślajcie numeru sekcji).</li>
+<li>Zainstalujcie zależności i uruchomcie inicjalizację, np.:</li>
+</ol>
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+python scripts/init_team.py --session CS-01-S02 --name &quot;Night Owls&quot; --role blue --scenario CS-APP-WEB-OWASP-01
+</code></pre>
+<p>Zastąpcie przykładowe wartości własną nazwą, przydziałem i danymi organizatora. Skrypt zachowuje identyfikator zespołu przy ponownym uruchomieniu. W nazwie zespołu użyj pseudonimu bez danych osobowych. Skład sekcji uzupełnij w lokalnym pliku <code>sklad-sekcji.yaml</code> przed oddaniem. <code>session_id</code> jest wspólny dla obu stron, <code>team_id</code> jest odrębny. Podczas JOINT uzgodnijcie wartości <code>red_id</code> i <code>blue_id</code> w wspólnej kopii. Uzupełnijcie pozostałe pola <code>session.yaml</code> według README i instrukcji oddawania. Dotychczasowa procedura <code>python scripts/validate.py --submit</code> pozostaje bez zmian.</p>
+<ul>
+<li>
+<p><a href="STUDENT-GUIDE.html">Instrukcja uczestnika</a></p>
+</li>
+<li>
+<p><a href="LAB-SETUP.html">Laboratorium</a></p>
+</li>
+<li>
+<p><a href="SCENARIO-CATALOG.html">Scenariusze</a></p>
+</li>
+<li>
+<p><a href="RULES.html">Zasady</a></p>
+</li>
+<li>
+<p><a href="RED.html">RED</a> · <a href="JOINT.html">JOINT</a> · <a href="BLUE.html">BLUE</a></p>
+</li>
+<li>
+<p><a href="https://github.com/cybersparing/cybersparring-template/blob/main/README.md">Szablon i instrukcja oddawania</a> · <a href="https://cybersparring.eu/">Strona CyberSparring</a></p>
+</li>
+</ul>
+  </main>
+</body>
+</html>

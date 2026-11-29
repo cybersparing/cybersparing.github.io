@@ -2,4 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://cybersparring.eu/</loc><xhtml:link rel="alternate" hreflang="en" href="https://cybersparring.eu/"/><xhtml:link rel="alternate" hreflang="pl" href="https://cybersparring.eu/pl/"/></url>
   <url><loc>https://cybersparring.eu/pl/</loc><xhtml:link rel="alternate" hreflang="en" href="https://cybersparring.eu/"/><xhtml:link rel="alternate" hreflang="pl" href="https://cybersparring.eu/pl/"/></url>
+  <url><loc>https://cybersparring.eu/docs/BLUE.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/JOINT.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/LAB-SETUP.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/RED.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/RULES.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/SCENARIO-CATALOG.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/START-HERE.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/STUDENT-GUIDE.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/scenarios/CS-APP-WEB-OWASP-01.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/scenarios/CS-APP-WEB-OWASP-02.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/scenarios/CS-SRV-LINUX-GENERAL.html</loc></url>
+  <url><loc>https://cybersparring.eu/docs/scenarios/CS-SRV-WEB-GENERAL.html</loc></url>
 </urlset>
