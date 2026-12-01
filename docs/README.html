@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CyberSparring — szablon v0.2 | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/README.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/README.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/README.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Przejdź do treści</a><nav aria-label="Nawigacja dokumentacji"><a href="/pl/">CyberSparring</a><a href="/docs/SCENARIO-CATALOG.html">Scenariusze</a><a href="/docs/en/README.html" hreflang="en-US">EN-US</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/README.md">Źródło w szablonie</a></nav><main id="main-content" tabindex="-1">
+<h1 id="cybersparring--szablon-v02">CyberSparring — szablon v0.2</h1>
+<p><a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/assets/icons/lang-pl-active.svg">![Polski</a>](README.md) <a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/assets/icons/lang-en.svg">![English (US)</a>](https://github.com/cybersparing/cybersparring-template/blob/main/en/README.md)</p>
+<p><a href="/docs/START-HERE.html">START-HERE — zacznij tutaj</a> · <a href="/docs/STUDENT-GUIDE.html">Instrukcja uczestnika</a> · <a href="/docs/HANDOVER.html">HANDOVER</a> · <a href="/docs/SCENARIO-CATALOG.html">Scenariusze</a> · <a href="/docs/FAQ.html">FAQ</a> · <a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/examples/sqlite-security/README.md">Samouczek SQLite</a></p>
+<p>Pracuj w prywatnej kopii językowej przygotowanej skryptem prepare_workspace.py. Możesz otworzyć cały folder roboczy jako skarbiec Obsidiana; wtyczki nie są wymagane. Nie używaj starego ZIP v0.1 do sesji v0.2. BLUE i RED pracują osobno. Po JOINT eksportuj PDF i ZIP zgodnie z START-HERE.</p>
+<h2 id="cybersparring-101--przede-wszystkim-praktyka">CyberSparring 101 — przede wszystkim praktyka</h2>
+<p>Orientacyjnie 75% czasu przeznacz na utwardzanie i testowanie, a 25% na czytanie instrukcji i dokumentację. To wskazówka organizacyjna, nie kryterium oceniania. Krótkie zapisy wystarczą. Na poziomie 101 nie wymagamy formalnej analizy ryzyka, systematycznej analizy podatności, identyfikacji CVE, punktacji CVSS ani rozbudowanego planowania. Te zagadnienia należą do poziomu 2 (102). Nadal rozpoznawaj słabości, dobieraj zabezpieczenia i sprawdzaj ich działanie.</p>
+<h2 id="skrypty">Skrypty</h2>
+<p>Skrypty uruchamiaj przez <code>python</code> (w razie potrzeby <code>py -3</code> w Windows). Pełne polecenia i katalogi robocze podano w <a href="/docs/START-HERE.html">START-HERE</a>. Walidator sprawdza dokumentację, a nie dostępność celu na żywo ani prawdziwość wyników.</p>
+<table><thead><tr><th>Skrypt</th><th>Przeznaczenie</th><th>Kiedy / gdzie</th></tr></thead><tbody>
+<tr><td><code>prepare_workspace.py</code></td><td>Przygotowanie samodzielnej kopii językowej PL/EN.</td><td>Katalog główny templatki, przed inicjalizacją.</td></tr>
+<tr><td><code>init_team.py</code></td><td>Inicjalizacja zespołu i sesji; zapis ID oraz metadanych.</td><td>Kopia robocza BLUE lub RED, na początku.</td></tr>
+<tr><td><code>validate.py --phase blue</code></td><td>Sprawdzenie dokumentacji BLUE i gotowości do przekazania.</td><td>Kopia BLUE, przed HANDOVER.</td></tr>
+<tr><td><code>validate.py --phase handover</code></td><td>Sprawdzenie zapisu obowiązkowego odbioru przez RED.</td><td>Kopia RED, po sprawdzeniu łączności, przed testami.</td></tr>
+<tr><td><code>validate.py --phase red</code></td><td>Sprawdzenie dokumentacji RED.</td><td>Kopia RED, po testach, przed JOINT.</td></tr>
+<tr><td><code>join_workspace.py</code></td><td>Połączenie dokumentacji obu ról w nowej kopii JOINT.</td><td>Po zakończeniu BLUE i RED.</td></tr>
+<tr><td><code>validate.py --phase joint</code></td><td>Sprawdzenie kompletności i powiązań dokumentacji bez eksportu.</td><td>Kopia JOINT, po wspólnym przeglądzie.</td></tr>
+<tr><td><code>validate.py --submit</code></td><td>Walidacja i eksport raportu PDF oraz ZIP dokumentacji.</td><td>Kopia JOINT, przed oddaniem.</td></tr>
+<tr><td><code>validate.py --pack</code></td><td>Walidacja i eksport wyłącznie ZIP.</td><td>Kopia JOINT, gdy potrzebne jest tylko archiwum.</td></tr>
+<tr><td><code>build_example.py</code></td><td>Przygotowanie pustych kopii szkoleniowych SQLite lub gotowego wzorca; nie służy do zwykłego sparingu.</td><td>Katalog główny templatki, podczas samouczka.</td></tr>
+</tbody></table>
+<h2 id="pomóż-nam-rozwijać-cybersparring">Pomóż nam rozwijać CyberSparring</h2>
+<p>CyberSparring to rozwijający się projekt edukacyjny. Twoje uwagi i pomysły są mile widziane!</p>
+<p>Wybierz szablon w <a href="https://github.com/cybersparing/cybersparring-template/issues/new/choose">GitHub Issues → New issue</a>:</p>
+<table><thead><tr><th>Typ zgłoszenia</th><th>Etykieta</th><th>Przeznaczenie</th></tr></thead><tbody>
+<tr><td>Bug report</td><td><code>bug</code></td><td>Błąd w szablonie lub przykładzie.</td></tr>
+<tr><td>Documentation</td><td><code>documentation</code></td><td>Niejasna, błędna lub niekompletna instrukcja.</td></tr>
+<tr><td>Question</td><td><code>question</code></td><td>Ogólne pytanie dotyczące CyberSparring.</td></tr>
+<tr><td>Improvement</td><td><code>enhancement</code></td><td>Propozycja usprawnienia.</td></tr>
+<tr><td>New idea</td><td><code>idea</code></td><td>Pomysł na nowy scenariusz, funkcjonalność lub rozwój projektu.</td></tr>
+</tbody></table>
+<p>Przed dodaniem zgłoszenia sprawdź, czy podobne już istnieje.</p>
+<p><strong>Nie publikuj haseł, prywatnej dokumentacji zespołów, wyników testów bezpieczeństwa ani informacji poufnych.</strong></p>
+<p>Każdy wkład ma znaczenie — nie musisz być specjalistą w dziedzinie cyberbezpieczeństwa, aby zaproponować usprawnienie.</p>
+</main></body></html>

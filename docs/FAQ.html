@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FAQ — CyberSparring | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/FAQ.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/FAQ.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/FAQ.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Przejdź do treści</a><nav aria-label="Nawigacja dokumentacji"><a href="/pl/">CyberSparring</a><a href="/docs/SCENARIO-CATALOG.html">Scenariusze</a><a href="/docs/en/FAQ.html" hreflang="en-US">EN-US</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/FAQ.md">Źródło w szablonie</a></nav><main id="main-content" tabindex="-1">
+<h1 id="faq--cybersparring">FAQ — CyberSparring</h1>
+<h2 id="czy-aplikacja-musi-mieć-frontend">Czy aplikacja musi mieć frontend?</h2>
+<p>Nie. REST API lub inny interfejs wystarczy, jeśli RED może sprawdzić, czy aplikacja odpowiada spoza VM, w izolowanym laboratorium. Nie oznacza to dostępu z Internetu.</p>
+<h2 id="kiedy-należy-oddać-aplikację">Kiedy należy oddać aplikację?</h2>
+<p>Aplikacji nie oddaje się jako osobnego produktu, chyba że organizator tego wymaga. BLUE przygotowuje i uruchamia środowisko na wyznaczonym stanowisku przed fazą RED. Obowiązkowy HANDOVER potwierdza dostępność celu. Termin określa harmonogram danej edycji.</p>
+<h2 id="kiedy-należy-oddać-dokumentację">Kiedy należy oddać dokumentację?</h2>
+<p>Po zakończeniu JOINT, wspólnym omówieniu ustaleń i wyciągnięciu wniosków. Termin i sposób oddania określa organizator.</p>
+<h2 id="gdzie-jest-wzór-dokumentacji">Gdzie jest wzór dokumentacji?</h2>
+<p>W <a href="https://github.com/cybersparing/cybersparring-template">repozytorium szablonu</a>. Użyj opcji Use this template i prywatnej kopii roboczej. Zobacz <a href="/docs/STUDENT-GUIDE.html">instrukcję uczestnika</a> i <a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/examples/sqlite-security/README.md">przykład SQLite</a>.</p>
+<h2 id="czy-system-operacyjny-vm-jest-dowolny-jaki-hypervisor">Czy system operacyjny VM jest dowolny? Jaki hypervisor?</h2>
+<p>Wybierz system zgodny z wymaganiami scenariusza oraz dostępnym hypervisorem. W przypadku zajęć z Oracle VirtualBox przygotuj maszynę zgodną z tym środowiskiem. Szczegóły: <a href="/docs/LAB-SETUP.html">LAB-SETUP</a>.</p>
+<h2 id="czy-można-użyć-dockera-wewnątrz-vm">Czy można użyć Dockera wewnątrz VM?</h2>
+<p>Tak, jeżeli scenariusz na to pozwala. Nie jest to wymagane. Wybierz możliwie proste i przenośne rozwiązanie; dodatkowa warstwa kontenerowa powinna mieć uzasadnienie. BLUE odpowiada za uruchomienie kontenerów, trwałą konfigurację i dostępność usługi spoza VM w izolowanej sieci. Docker w VM nie wymaga z zasady wirtualizacji zagnieżdżonej. RED nie powinien konfigurować ani naprawiać środowiska BLUE.</p>
+<p><a href="/docs/HANDOVER.html">HANDOVER</a> · <a href="/docs/STUDENT-GUIDE.html">Instrukcja uczestnika</a></p>
+<h2 id="gdzie-mogę-zadać-pytanie-dotyczące-cybersparring">Gdzie mogę zadać pytanie dotyczące CyberSparring?</h2>
+<p>Najpierw sprawdź FAQ i <a href="https://github.com/cybersparing/cybersparring-template/issues">istniejące zgłoszenia</a>. Jeśli nie ma odpowiedzi, wybierz <a href="https://github.com/cybersparing/cybersparring-template/issues/new/choose">New issue → Question</a>. Możesz pisać po polsku lub angielsku. Nie publikuj prywatnej dokumentacji, haseł ani wyników testów. W sprawach dotyczących konkretnych zajęć lub celu skontaktuj się prywatnie z prowadzącym.</p>
+</main></body></html>
