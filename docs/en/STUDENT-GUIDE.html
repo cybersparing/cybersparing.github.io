@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CyberSparring — student guide | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/en/STUDENT-GUIDE.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/STUDENT-GUIDE.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/STUDENT-GUIDE.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Skip to content</a><nav aria-label="Documentation navigation"><a href="/">CyberSparring</a><a href="/docs/en/SCENARIO-CATALOG.html">Scenarios</a><a href="/docs/STUDENT-GUIDE.html" hreflang="pl">PL</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/STUDENT-GUIDE.md">Template source</a></nav><main id="main-content" tabindex="-1">
+<h1 id="cybersparring--student-guide">CyberSparring — student guide</h1>
+<p>BLUE and RED are active, equal partners. The aim is learning and improving security, not winning.</p>
+<h2 id="cybersparring-101--practice-first">CyberSparring 101 — practice first</h2>
+<p>Aim for about 75% of time on hardening and testing and 25% on reading instructions and documentation. This is a planning guideline, not a grading criterion. Short records are enough. Level 101 does not require formal risk analysis, systematic vulnerability assessment, CVE identification, CVSS scoring or elaborate planning. These belong to level 2 (102). Still identify weaknesses, choose controls and verify their effectiveness.</p>
+<h2 id="1-workflow">1. Workflow</h2>
+<p>BLUE → HANDOVER → RED → JOINT → report. HANDOVER is always mandatory. An unreachable target blocks the round; RED does not deploy or repair BLUE's target. Freeze private BLUE records and configuration before RED. RED prepares a test plan before testing and logs actual actions separately. JOINT discloses both records, compares findings, agrees remediation and retests.</p>
+<h2 id="2-structure-and-access">2. Structure and access</h2>
+<table><thead><tr><th>File</th><th>What and when</th></tr></thead><tbody>
+<tr><td><code>common/rules.md</code></td><td>Shared authorization boundaries, dates and communication, before work.</td></tr>
+<tr><td><code>common/handover.md</code></td><td>BLUE provides working entry point; RED confirms acceptance.</td></tr>
+<tr><td><code>blue/environment.md</code></td><td>Private baseline and environment.</td></tr>
+<tr><td><code>blue/hardening-log.md</code></td><td>Chronological HARD-NNN actions, exact commands, settings and verification.</td></tr>
+<tr><td><code>blue/known-vulnerabilities.md</code></td><td>Private KNOWN-NNN weaknesses recorded before RED.</td></tr>
+<tr><td><code>blue/summary.md</code></td><td>BLUE summary before disclosure.</td></tr>
+<tr><td><code>red/test-plan.md</code></td><td>TEST-NNN planned tests, criteria and limits before testing.</td></tr>
+<tr><td><code>red/pentest-log.md</code></td><td>STEP-NNN actual actions, results and deviations.</td></tr>
+<tr><td><code>red/findings.md</code></td><td>FIND-NNN findings, impact, evidence and recommendations.</td></tr>
+<tr><td><code>red/summary.md</code></td><td>RED summary before JOINT.</td></tr>
+<tr><td><code>joint/joint-review.md</code></td><td>Joint comparison and summary.</td></tr>
+<tr><td><code>joint/remediation-log.md</code></td><td>REMED-NNN fixes and retests.</td></tr>
+<tr><td><code>joint/lessons-learned.md</code></td><td>Lessons and limitations.</td></tr>
+<tr><td><code>*/artifacts/</code></td><td>Optional attachments: screenshots, lengthy tool reports and files needed as evidence.</td></tr>
+</tbody></table>
+<p>Common is shared from the start: logistics and necessary connectivity only. Do not disclose architecture, controls or intentional weaknesses unless the scenario requires them. BLUE and RED need separate private copies; directories alone do not provide confidentiality. JOINT receives both sets after testing.</p>
+<h2 id="3-how-to-document">3. How to document</h2>
+<p>Write short notes as you work. For each change or test, record what and why, the exact command or setting (before and after if changed), how you checked it, actual result and a one-sentence conclusion. Do not repeat outputs in summaries. Append headings in the same file, e.g. <code>## HARD-002 — ...</code>. Link records with <code>Refs: HARD-001</code>. Preserve YAML field names. If there are no findings or fixes, remove the sample entry, briefly explain why and set <code>no_records: true</code> in the relevant file. Paste short outputs into Markdown; place larger attachments in artifacts/ and link them. Never record secrets. Attachments are optional.</p>
+<h2 id="4-modes">4. Modes</h2>
+<p>guided — prescribed methods; structured — specific tasks; semi-structured — area and goals, independent methods; freestyle — independent discovery in the authorized lab. A semi-structured scenario may specify freestyle RED. General Rules of Engagement always apply.</p>
+<h2 id="5-safety">5. Safety</h2>
+<p>Authorized isolated lab and synthetic data only. Do not test hosts, university infrastructure, public services or other teams. No destructive/disruptive actions without permission. Do not publish vulnerable systems. Record negative results; no findings does not prove security. Tools and AI are allowed, but understand and verify results. Clarify authorization before testing.</p>
+<h2 id="6-practice">6. Practice</h2>
+<p><a href="/docs/en/START-HERE.html">START-HERE — commands and phases</a> · <a href="/docs/en/LAB-SETUP.html">Lab setup</a> · <a href="/docs/en/HANDOVER.html">HANDOVER</a> · <a href="/docs/en/FAQ.html">FAQ</a> · <a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/examples/sqlite-security/WALKTHROUGH.md">SQLite walkthrough</a>.</p>
+</main></body></html>

@@ -1,54 +1,34 @@
 <!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CyberSparring — rozpoczęcie pracy | CyberSparring</title>
-  <meta name="description" content="CyberSparring — rozpoczęcie pracy — materiały szkoleniowe CyberSparring.">
-  <link rel="canonical" href="https://cybersparring.eu/docs/START-HERE.html">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../docs/document.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CyberSparring — rozpoczęcie pracy", "description": "CyberSparring — rozpoczęcie pracy — materiały szkoleniowe CyberSparring.", "inLanguage": "pl", "url": "https://cybersparring.eu/docs/START-HERE.html", "isBasedOn": "https://github.com/cybersparing/cybersparring-template/blob/main/START-HERE.md", "isPartOf": {"@id": "https://cybersparring.eu/#website"}}</script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Przejdź do treści</a>
-  <nav aria-label="Nawigacja dokumentacji">
-    <a href="../pl/">CyberSparring</a>
-    <a href="../docs/SCENARIO-CATALOG.html">Scenariusze</a>
-    <a href="https://github.com/cybersparing/cybersparring-template/blob/main/START-HERE.md">Źródło w szablonie</a>
-  </nav>
-  <main id="main-content" tabindex="-1">
-<h1>CyberSparring — rozpoczęcie pracy</h1>
-<p>RED i BLUE to równorzędni partnerzy. Role nie zależą od płci.</p>
-<ol>
-<li>Wybierzcie nazwę zespołu. Utwórzcie osobną prywatną kopię szablonu dla każdej roli.</li>
-<li>Odczytajcie identyfikator sesji i scenariusz podany przez organizatora (nie wymyślajcie numeru sekcji).</li>
-<li>Zainstalujcie zależności i uruchomcie inicjalizację, np.:</li>
-</ol>
-<pre><code class="language-bash">python -m pip install -r requirements.txt
-python scripts/init_team.py --session CS-01-S02 --name &quot;Night Owls&quot; --role blue --scenario CS-APP-WEB-OWASP-01
-</code></pre>
-<p>Zastąpcie przykładowe wartości własną nazwą, przydziałem i danymi organizatora. Skrypt zachowuje identyfikator zespołu przy ponownym uruchomieniu. W nazwie zespołu użyj pseudonimu bez danych osobowych. Skład sekcji uzupełnij w lokalnym pliku <code>sklad-sekcji.yaml</code> przed oddaniem. <code>session_id</code> jest wspólny dla obu stron, <code>team_id</code> jest odrębny. Podczas JOINT uzgodnijcie wartości <code>red_id</code> i <code>blue_id</code> w wspólnej kopii. Uzupełnijcie pozostałe pola <code>session.yaml</code> według README i instrukcji oddawania. Dotychczasowa procedura <code>python scripts/validate.py --submit</code> pozostaje bez zmian.</p>
-<ul>
-<li>
-<p><a href="STUDENT-GUIDE.html">Instrukcja uczestnika</a></p>
-</li>
-<li>
-<p><a href="LAB-SETUP.html">Laboratorium</a></p>
-</li>
-<li>
-<p><a href="SCENARIO-CATALOG.html">Scenariusze</a></p>
-</li>
-<li>
-<p><a href="RULES.html">Zasady</a></p>
-</li>
-<li>
-<p><a href="RED.html">RED</a> · <a href="JOINT.html">JOINT</a> · <a href="BLUE.html">BLUE</a></p>
-</li>
-<li>
-<p><a href="https://github.com/cybersparing/cybersparring-template/blob/main/README.md">Szablon i instrukcja oddawania</a> · <a href="https://cybersparring.eu/">Strona CyberSparring</a></p>
-</li>
-</ul>
-  </main>
-</body>
-</html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rozpoczęcie pracy — krok po kroku | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/START-HERE.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/START-HERE.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/START-HERE.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Przejdź do treści</a><nav aria-label="Nawigacja dokumentacji"><a href="/pl/">CyberSparring</a><a href="/docs/SCENARIO-CATALOG.html">Scenariusze</a><a href="/docs/en/START-HERE.html" hreflang="en-US">EN-US</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/START-HERE.md">Źródło w szablonie</a></nav><main id="main-content" tabindex="-1">
+<h1 id="rozpoczęcie-pracy--krok-po-kroku">Rozpoczęcie pracy — krok po kroku</h1>
+<h2 id="0-przygotuj-kopię">0. Przygotuj kopię</h2>
+<p>W GitHub wybierz Use this template → Create a new repository → Private. Sklonuj własną kopię lub pobierz ZIP i rozpakuj. Nie publikuj dokumentacji BLUE/RED. Zainstaluj Python 3.10+; na Windows w razie potrzeby używaj <code>py -3</code> zamiast <code>python</code>.</p>
+<p>W katalogu z głównym README i scripts/ uruchom:</p>
+<pre><code>python -m pip install -r requirements.txt
+python scripts/prepare_workspace.py --lang pl --output blue-work
+cd blue-work</code></pre>
+<p>Pierwsze polecenie instaluje zależności, drugie kopiuje polskie szablony i wspólne skrypty do nowego folderu. Wynik: Workspace ready: .../blue-work. Pracuj w tym folderze. RED robi to samo we własnej prywatnej kopii, z nazwą red-work.</p>
+<h2 id="1-inicjalizacja">1. Inicjalizacja</h2>
+<pre><code>python scripts/init_team.py --session CS-01-S02 --name &quot;Night Owls&quot; --role blue --scenario CS-APP-WEB-OWASP-01</code></pre>
+<p>Podmień ID, nazwę, rolę i scenariusz na przydzielone. Skrypt tworzy identyfikator zespołu, zapisuje metadane w session.yaml i zastępuje CS-XXXX w szablonach. Wynik: Initialized BLUE: ... . Nie uruchamiaj go w katalogu źródłowym. RED używa tego samego CS-ID i swojego --role red. Przy rundach wzajemnych organizator nadaje odrębne ID rund.</p>
+<h2 id="2-blue">2. BLUE</h2>
+<p>Przeczytaj scenariusz i LAB-SETUP. Uzupełnij common/rules.md, blue/environment.md, hardening-log.md, known-vulnerabilities.md, summary.md. Zapisuj polecenia i wyniki. Przygotuj działający cel, sprawdź z innego urządzenia/VM, wykonaj snapshot i wypełnij common/handover.md. Ustaw blue_readiness: ready dopiero po sprawdzeniu.</p>
+<pre><code>python scripts/validate.py --phase blue</code></pre>
+<p>Wynik: Validation OK, Errors: 0. Popraw błędy. Przekaż RED tylko common/ i punkt wejścia, nie dokumentację BLUE.</p>
+<h2 id="3-handover-i-red">3. HANDOVER i RED</h2>
+<p>RED kopiuje wspólne pliki do swojej kopii, sprawdza rzeczywisty punkt wejścia, zapisuje wynik i ustawia red_acceptance: accepted. Jeśli nie działa, blocked i powiadom BLUE/organizatora.</p>
+<pre><code>python scripts/validate.py --phase handover</code></pre>
+<p>Dopiero po Validation OK rozpocznij RED. Uzupełnij test-plan.md przed testami, pentest-log.md podczas, findings.md i summary.md po testach. Następnie:</p>
+<pre><code>python scripts/validate.py --phase red</code></pre>
+<p>Wynik: Errors: 0, Validation OK. Zachowaj pierwotne zapisy.</p>
+<h2 id="4-joint">4. JOINT</h2>
+<p>Po zakończeniu obu ról udostępnijcie sobie prywatne kopie w uzgodniony sposób. Z katalogu zawierającego obie kopie (przykładowe nazwy) uruchom:</p>
+<pre><code>python blue-work/scripts/join_workspace.py --blue blue-work --red red-work --output joint-work
+cd joint-work</code></pre>
+<p>Skrypt sprawdza role i sesję, kopiuje zapisy BLUE i RED oraz przyjęte common z RED, tworzy nową kopię JOINT i ustawia oba ID zespołów. Wynik: JOINT workspace ready. Uzupełnij joint/joint-review.md, remediation-log.md i lessons-learned.md oraz rzeczywiste daty w session.yaml. Skopiuj sklad-sekcji.example.yaml jako sklad-sekcji.yaml i wpisz skład obu ról (nazwiska trafią na okładkę PDF; plik YAML nie trafia do ZIP).</p>
+<h2 id="5-oddanie">5. Oddanie</h2>
+<pre><code>python scripts/validate.py --submit</code></pre>
+<p>Skrypt waliduje wszystkie rekordy, obowiązkowy HANDOVER i odnośniki; generuje PDF raportu JOINT i ZIP dokumentacji obok joint-work, np. CS-01-S02.pdf i CS-01-S02.zip. PDF zawiera wspólny przegląd, naprawy/retesty i lessons learned. Sprawdź oba pliki przed przesłaniem. --pack tworzy tylko ZIP; --phase joint tylko sprawdza. Validator nie potwierdza prawdziwości dowodów.</p>
+<p><a href="/docs/STUDENT-GUIDE.html">Struktura plików</a> · <a href="/docs/FAQ.html">FAQ</a> · <a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/examples/sqlite-security/WALKTHROUGH.md">Przykład SQLite</a></p>
+<p><a href="/docs/README.html#skrypty">Zestawienie skryptów i ich przeznaczenia</a></p>
+</main></body></html>

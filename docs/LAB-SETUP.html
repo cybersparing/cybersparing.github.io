@@ -1,25 +1,7 @@
 <!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CyberSparring — konfiguracja maszyn wirtualnych | CyberSparring</title>
-  <meta name="description" content="CyberSparring — konfiguracja maszyn wirtualnych — materiały szkoleniowe CyberSparring.">
-  <link rel="canonical" href="https://cybersparring.eu/docs/LAB-SETUP.html">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../docs/document.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CyberSparring — konfiguracja maszyn wirtualnych", "description": "CyberSparring — konfiguracja maszyn wirtualnych — materiały szkoleniowe CyberSparring.", "inLanguage": "pl", "url": "https://cybersparring.eu/docs/LAB-SETUP.html", "isBasedOn": "https://github.com/cybersparing/cybersparring-template/blob/main/LAB-SETUP.md", "isPartOf": {"@id": "https://cybersparring.eu/#website"}}</script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Przejdź do treści</a>
-  <nav aria-label="Nawigacja dokumentacji">
-    <a href="../pl/">CyberSparring</a>
-    <a href="../docs/SCENARIO-CATALOG.html">Scenariusze</a>
-    <a href="https://github.com/cybersparing/cybersparring-template/blob/main/LAB-SETUP.md">Źródło w szablonie</a>
-  </nav>
-  <main id="main-content" tabindex="-1">
-<h1>CyberSparring — konfiguracja maszyn wirtualnych</h1>
-<h2>1. Standard sieci</h2>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CyberSparring — konfiguracja maszyn wirtualnych | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/LAB-SETUP.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/LAB-SETUP.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/LAB-SETUP.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Przejdź do treści</a><nav aria-label="Nawigacja dokumentacji"><a href="/pl/">CyberSparring</a><a href="/docs/SCENARIO-CATALOG.html">Scenariusze</a><a href="/docs/en/LAB-SETUP.html" hreflang="en-US">EN-US</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/pl/LAB-SETUP.md">Źródło w szablonie</a></nav><main id="main-content" tabindex="-1">
+<h1 id="cybersparring--konfiguracja-maszyn-wirtualnych">CyberSparring — konfiguracja maszyn wirtualnych</h1>
+<h2 id="1-standard-sieci">1. Standard sieci</h2>
 <p>Poniższa adresacja jest domyślna, o ile scenariusz nie stanowi inaczej. Jest to podsieć CIDR, nie historyczna klasa adresowa.</p>
 <ul>
 <li>Sieć: <code>192.168.56.0/29</code></li>
@@ -28,42 +10,16 @@
 <li>Brama i DNS: nie ustawiaj dla interfejsu laboratoryjnego.</li>
 <li>Adresacja statyczna, DHCP wyłączony.</li>
 </ul>
-<table>
-<thead>
-<tr>
-<th>Adres</th>
-<th>Przeznaczenie</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>192.168.56.1</td>
-<td>RED — maszyna podstawowa</td>
-</tr>
-<tr>
-<td>192.168.56.2</td>
-<td>RED — maszyna dodatkowa</td>
-</tr>
-<tr>
-<td>192.168.56.3</td>
-<td>Rezerwa — za zgodą organizatora</td>
-</tr>
-<tr>
-<td>192.168.56.4</td>
-<td>BLUE — maszyna podstawowa</td>
-</tr>
-<tr>
-<td>192.168.56.5</td>
-<td>BLUE — maszyna dodatkowa</td>
-</tr>
-<tr>
-<td>192.168.56.6</td>
-<td>Rezerwa lub interfejs hosta w wariancie Host-only</td>
-</tr>
-</tbody>
-</table>
+<table><thead><tr><th>Adres</th><th>Przeznaczenie</th></tr></thead><tbody>
+<tr><td>192.168.56.1</td><td>RED — maszyna podstawowa</td></tr>
+<tr><td>192.168.56.2</td><td>RED — maszyna dodatkowa</td></tr>
+<tr><td>192.168.56.3</td><td>Rezerwa — za zgodą organizatora</td></tr>
+<tr><td>192.168.56.4</td><td>BLUE — maszyna podstawowa</td></tr>
+<tr><td>192.168.56.5</td><td>BLUE — maszyna dodatkowa</td></tr>
+<tr><td>192.168.56.6</td><td>Rezerwa lub interfejs hosta w wariancie Host-only</td></tr>
+</tbody></table>
 <p>Nie trzeba wykorzystywać wszystkich adresów. Jeżeli podsieć koliduje z istniejącą siecią, uzgodnij inną prywatną podsieć /29, zachowując względny przydział adresów.</p>
-<h2>2. VirtualBox — Internal Network (zalecane)</h2>
+<h2 id="2-virtualbox--internal-network-zalecane">2. VirtualBox — Internal Network (zalecane)</h2>
 <ol>
 <li>Zamknij wszystkie maszyny wirtualne.</li>
 <li>Dla każdej VM otwórz Ustawienia → Sieć → Karta 1.</li>
@@ -74,7 +30,7 @@
 <li>Uruchom VM i skonfiguruj adresację statyczną w systemach gości.</li>
 </ol>
 <p>Internal Network łączy VM działające na tym samym hoście VirtualBox. Nie zapewnia dostępu z hosta ani automatycznej łączności między różnymi komputerami fizycznymi. Jeśli zespoły pracują na osobnych komputerach, uzgodnij z organizatorem izolowane środowisko lub przeniesienie VM przed sparingiem.</p>
-<h2>3. VirtualBox — Host-only (wariant)</h2>
+<h2 id="3-virtualbox--host-only-wariant">3. VirtualBox — Host-only (wariant)</h2>
 <p>Użyj, gdy konieczny jest dostęp z systemu gospodarza.</p>
 <ol>
 <li>W narzędziu zarządzania sieciami VirtualBox utwórz sieć Host-only (nazwa opcji zależy od wersji i systemu).</li>
@@ -84,33 +40,28 @@
 <li>Sprawdź, że host nie przekazuje ruchu z laboratorium do sieci zewnętrznych (routing, ICS, mosty).</li>
 </ol>
 <p>Host nie jest celem testów. W tym wariancie pozostaje tylko jeden wolny adres rezerwowy (.3).</p>
-<h2>4. Adresacja w systemie gościa</h2>
+<h2 id="4-adresacja-w-systemie-gościa">4. Adresacja w systemie gościa</h2>
 <p>Użyj mechanizmu konfiguracji właściwego dla systemu: NetworkManager, Netplan, systemd-networkd, ifupdown lub ustawień IPv4 Windows. Adres ma być trwały po restarcie.</p>
 <p>Przykład tymczasowej konfiguracji Linux BLUE (zastąp <code>enp0s3</code> rzeczywistą nazwą dedykowanego interfejsu):</p>
-<pre><code class="language-bash">ip -br link
+<pre><code>ip -br link
 sudo ip link set enp0s3 up
 sudo ip address add 192.168.56.4/29 dev enp0s3
 ip -br address
-ip route
-</code></pre>
+ip route</code></pre>
 <p>Przed użyciem sprawdź, czy interfejs nie ma sprzecznej konfiguracji DHCP lub innego adresu. Polecenie <code>ip address add</code> nie zapewnia trwałości.</p>
 <p>RED stosuje odpowiednio <code>.1/29</code>. W Windows ustaw statyczny adres IPv4 i maskę w ustawieniach dedykowanej karty, bez bramy i DNS.</p>
-<h2>5. Weryfikacja</h2>
+<h2 id="5-weryfikacja">5. Weryfikacja</h2>
 <p>Linux:</p>
-<pre><code class="language-bash">ip -br address
+<pre><code>ip -br address
 ip route
-ping -c 3 192.168.56.4  # przykład z RED
-</code></pre>
+ping -c 3 192.168.56.4  # przykład z RED</code></pre>
 <p>Windows (PowerShell):</p>
-<pre><code class="language-powershell">Get-NetIPConfiguration
+<pre><code>Get-NetIPConfiguration
 Get-NetRoute -AddressFamily IPv4
-Test-Connection 192.168.56.4 -Count 3
-</code></pre>
+Test-Connection 192.168.56.4 -Count 3</code></pre>
 <p>Dla aplikacji WWW sprawdź z RED lub hosta (Host-only) rzeczywisty adres i port usługi, np. <code>curl http://192.168.56.4:8080/</code>. Dostosuj protokół i port do aplikacji. Brak odpowiedzi ICMP może wynikać z zapory, dlatego sprawdź też właściwą usługę. Aplikacja nasłuchująca wyłącznie na localhost nie będzie dostępna z drugiej VM.</p>
-<h2>6. Dowód przygotowania środowiska</h2>
-<p>W dokumentacji <code>common/</code> zapisz tryb i nazwę sieci, przydział IP, role VM, wynik sprawdzenia konfiguracji i dostępności wymaganej usługi. Dołącz zrzut ustawień sieci lub wynik poleceń. Nie ujawniaj sekretów ani zbędnych danych hosta.</p>
+<h2 id="6-dowód-przygotowania-środowiska">6. Dowód przygotowania środowiska</h2>
+<p>W <code>blue/environment.md</code> zapisz ustawienia VM i wyniki sprawdzenia. W <code>common/handover.md</code> podaj tylko dane potrzebne RED do połączenia i wynik odbioru. Krótki wynik polecenia wystarczy; zrzut ekranu jest opcjonalny. Nie ujawniaj sekretów ani zbędnych danych hosta.</p>
 <p>Przed sparingiem wykonaj snapshot. Aktualizacje i instalację pakietów przeprowadź przed etapem testów, przy użyciu kontrolowanego dostępu do Internetu; następnie odłącz kartę NAT. Nie wystawiaj celowo podatnych systemów do sieci publicznych.</p>
 <p>Źródło: <a href="https://www.virtualbox.org/wiki/Documentation">VirtualBox — dokumentacja</a>.</p>
-  </main>
-</body>
-</html>
+</main></body></html>
