@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FAQ — CyberSparring | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/en/FAQ.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/FAQ.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/FAQ.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Skip to content</a><nav aria-label="Documentation navigation"><a href="/">CyberSparring</a><a href="/docs/en/SCENARIO-CATALOG.html">Scenarios</a><a href="/docs/FAQ.html" hreflang="pl">PL</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/FAQ.md">Template source</a></nav><main id="main-content" tabindex="-1">
+<h1 id="faq--cybersparring">FAQ — CyberSparring</h1>
+<h2 id="does-the-application-need-a-frontend">Does the application need a frontend?</h2>
+<p>No. A REST API or another interface is sufficient if RED can verify that the application responds from outside the VM within the isolated lab. Internet exposure is not required.</p>
+<h2 id="when-is-the-application-due">When is the application due?</h2>
+<p>The application is not submitted as a separate product unless the organizer requires it. BLUE deploys a working target on the designated lab workstation before RED testing. Mandatory HANDOVER confirms availability. The organizer sets the schedule.</p>
+<h2 id="when-is-documentation-due">When is documentation due?</h2>
+<p>After JOINT, including discussion and lessons learned. The organizer specifies the deadline and submission method.</p>
+<h2 id="where-is-the-documentation-template">Where is the documentation template?</h2>
+<p>Use the <a href="https://github.com/cybersparing/cybersparring-template">template repository</a>, select Use this template and create a private working copy. See the <a href="/docs/en/STUDENT-GUIDE.html">student guide</a> and <a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/examples/sqlite-security/README.md">SQLite worked example</a>.</p>
+<h2 id="can-i-choose-the-vm-operating-system-and-hypervisor">Can I choose the VM operating system and hypervisor?</h2>
+<p>Choose an OS compatible with scenario requirements and the available hypervisor. For classes using Oracle VirtualBox, prepare a compatible VM. See <a href="/docs/en/LAB-SETUP.html">LAB-SETUP</a>.</p>
+<h2 id="can-i-use-docker-inside-a-vm">Can I use Docker inside a VM?</h2>
+<p>Yes, if the scenario permits it. It is not required. Prefer a simple portable deployment; justify any additional container layer. BLUE is responsible for container startup, persistent configuration and service availability from outside the VM within the isolated lab. Docker inside a VM does not inherently require nested virtualization. RED should not deploy or repair BLUE's environment.</p>
+<p><a href="/docs/en/HANDOVER.html">HANDOVER</a> · <a href="/docs/en/STUDENT-GUIDE.html">Student guide</a></p>
+<h2 id="where-can-i-ask-a-question">Where can I ask a question?</h2>
+<p>Check this FAQ and <a href="https://github.com/cybersparing/cybersparring-template/issues">existing issues</a> first. If you cannot find an answer, choose <a href="https://github.com/cybersparing/cybersparring-template/issues/new/choose">New issue → Question</a>. You can write in English or Polish. Do not publish private team records, passwords or test results. For questions about your specific class or target, contact your instructor privately.</p>
+</main></body></html>

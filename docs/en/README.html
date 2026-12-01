@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CyberSparring — template v0.2 | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/en/README.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/README.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/README.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Skip to content</a><nav aria-label="Documentation navigation"><a href="/">CyberSparring</a><a href="/docs/en/SCENARIO-CATALOG.html">Scenarios</a><a href="/docs/README.html" hreflang="pl">PL</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/README.md">Template source</a></nav><main id="main-content" tabindex="-1">
+<h1 id="cybersparring--template-v02">CyberSparring — template v0.2</h1>
+<p><a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/assets/icons/lang-pl.svg">![Polski</a>](https://github.com/cybersparing/cybersparring-template/blob/main/pl/README.md) <a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/assets/icons/lang-en-active.svg">![English (US)</a>](README.md)</p>
+<p><a href="/docs/en/START-HERE.html">START-HERE</a> · <a href="/docs/en/STUDENT-GUIDE.html">Student guide</a> · <a href="/docs/en/HANDOVER.html">HANDOVER</a> · <a href="/docs/en/SCENARIO-CATALOG.html">Scenarios</a> · <a href="/docs/en/FAQ.html">FAQ</a> · <a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/examples/sqlite-security/README.md">SQLite walkthrough</a></p>
+<p>Use a private language workspace created with prepare_workspace.py. Open the workspace as an Obsidian vault if desired; no plugins required. Do not use the old v0.1 ZIP with v0.2 sessions. BLUE and RED work separately. After JOINT export PDF and ZIP as described in START-HERE.</p>
+<h2 id="cybersparring-101--practice-first">CyberSparring 101 — practice first</h2>
+<p>Aim for about 75% of time on hardening and testing and 25% on reading instructions and documentation. This is a planning guideline, not a grading criterion. Short records are enough. Level 101 does not require formal risk analysis, systematic vulnerability assessment, CVE identification, CVSS scoring or elaborate planning. These belong to level 2 (102). Still identify weaknesses, choose controls and verify their effectiveness.</p>
+<h2 id="scripts">Scripts</h2>
+<p>Run the scripts with <code>python</code> (or <code>py -3</code> on Windows if necessary). The paths and complete commands are in <a href="/docs/en/START-HERE.html">START-HERE</a>. The validator checks documentation, not the live target or technical truth of the results.</p>
+<table><thead><tr><th>Script</th><th>Purpose</th><th>When / where</th></tr></thead><tbody>
+<tr><td><code>prepare_workspace.py</code></td><td>Create a standalone PL/EN workspace.</td><td>Template root, before initialization.</td></tr>
+<tr><td><code>init_team.py</code></td><td>Initialize team and session; store IDs and metadata.</td><td>BLUE or RED workspace, at the beginning.</td></tr>
+<tr><td><code>validate.py --phase blue</code></td><td>Check BLUE documentation and readiness for handover.</td><td>BLUE workspace, before HANDOVER.</td></tr>
+<tr><td><code>validate.py --phase handover</code></td><td>Check the mandatory RED acceptance record.</td><td>RED workspace, after connectivity check, before testing.</td></tr>
+<tr><td><code>validate.py --phase red</code></td><td>Check RED documentation.</td><td>RED workspace, after testing, before JOINT.</td></tr>
+<tr><td><code>join_workspace.py</code></td><td>Combine both roles' documentation into a new JOINT workspace.</td><td>After BLUE and RED complete.</td></tr>
+<tr><td><code>validate.py --phase joint</code></td><td>Check completeness and record references without exporting.</td><td>JOINT workspace, after joint review.</td></tr>
+<tr><td><code>validate.py --submit</code></td><td>Validate and export the PDF report and documentation ZIP.</td><td>JOINT workspace, before submission.</td></tr>
+<tr><td><code>validate.py --pack</code></td><td>Validate and export ZIP only.</td><td>JOINT workspace, when only the archive is needed.</td></tr>
+<tr><td><code>build_example.py</code></td><td>Prepare blank SQLite tutorial workspaces or a completed reference; not for regular sparrings.</td><td>Template root, during the tutorial.</td></tr>
+</tbody></table>
+<h2 id="help-us-improve-cybersparring">Help us improve CyberSparring</h2>
+<p>CyberSparring is an evolving educational project. Your feedback and ideas are welcome!</p>
+<p>Choose a template in <a href="https://github.com/cybersparing/cybersparring-template/issues/new/choose">GitHub Issues → New issue</a>:</p>
+<table><thead><tr><th>Type</th><th>Label</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Bug report</td><td><code>bug</code></td><td>Report a bug in the template or example.</td></tr>
+<tr><td>Documentation</td><td><code>documentation</code></td><td>Unclear, incorrect or incomplete instructions.</td></tr>
+<tr><td>Question</td><td><code>question</code></td><td>Ask a general question about CyberSparring.</td></tr>
+<tr><td>Improvement</td><td><code>enhancement</code></td><td>Suggest an improvement.</td></tr>
+<tr><td>New idea</td><td><code>idea</code></td><td>Propose a new scenario, feature or direction.</td></tr>
+</tbody></table>
+<p>Before submitting an issue, check whether a similar one already exists.</p>
+<p><strong>Do not publish passwords, private team documentation, security test results or confidential information.</strong></p>
+<p>Every contribution matters — you do not need to be an experienced cybersecurity specialist to suggest an improvement.</p>
+</main></body></html>

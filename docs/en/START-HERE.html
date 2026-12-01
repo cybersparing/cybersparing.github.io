@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting started — step by step | CyberSparring</title><link rel="canonical" href="https://cybersparing.github.io/docs/en/START-HERE.html"><link rel="alternate" hreflang="en-US" href="https://cybersparing.github.io/docs/en/START-HERE.html"><link rel="alternate" hreflang="pl" href="https://cybersparing.github.io/docs/START-HERE.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/docs/document.css"></head><body><a class="skip-link" href="#main-content">Skip to content</a><nav aria-label="Documentation navigation"><a href="/">CyberSparring</a><a href="/docs/en/SCENARIO-CATALOG.html">Scenarios</a><a href="/docs/START-HERE.html" hreflang="pl">PL</a><a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/START-HERE.md">Template source</a></nav><main id="main-content" tabindex="-1">
+<h1 id="getting-started--step-by-step">Getting started — step by step</h1>
+<h2 id="0-prepare-a-copy">0. Prepare a copy</h2>
+<p>On GitHub choose Use this template → Create a new repository → Private. Clone your private copy or extract the ZIP. Install Python 3.10+; use <code>py -3</code> instead of <code>python</code> on Windows if needed.</p>
+<p>From the directory containing the root README and scripts/:</p>
+<pre><code>python -m pip install -r requirements.txt
+python scripts/prepare_workspace.py --lang en --output blue-work
+cd blue-work</code></pre>
+<p>The first command installs dependencies; the second copies English templates and shared scripts into a new folder. Expected: Workspace ready: .../blue-work. Work there. RED does the same in a separate private copy named red-work.</p>
+<h2 id="1-initialize">1. Initialize</h2>
+<pre><code>python scripts/init_team.py --session CS-01-S02 --name &quot;Night Owls&quot; --role blue --scenario CS-APP-WEB-OWASP-01</code></pre>
+<p>Replace IDs, name, role and scenario with assigned values. The script creates a team ID, writes session.yaml and replaces CS-XXXX in templates. Expected: Initialized BLUE: ... . Do not run in the source template. RED uses the same assigned CS-ID and --role red. Reciprocal rounds receive distinct organizer-assigned IDs.</p>
+<h2 id="2-blue">2. BLUE</h2>
+<p>Read scenario and LAB-SETUP. Fill common/rules.md, blue/environment.md, hardening-log.md, known-vulnerabilities.md and summary.md. Record exact actions and outputs. Deploy a working target, verify from another device/VM, take a snapshot, complete common/handover.md. Set blue_readiness: ready only after verification.</p>
+<pre><code>python scripts/validate.py --phase blue</code></pre>
+<p>Expected: Validation OK, Errors: 0. Fix errors. Share only common/ and the entry point, not private BLUE records.</p>
+<h2 id="3-handover-and-red">3. HANDOVER and RED</h2>
+<p>RED copies the shared files, independently verifies the actual entry point, records the result and sets red_acceptance: accepted. If unreachable, mark blocked and notify BLUE/organizer.</p>
+<pre><code>python scripts/validate.py --phase handover</code></pre>
+<p>Only after Validation OK begin RED. Complete test-plan.md before tests, pentest-log.md during tests, findings.md and summary.md after tests.</p>
+<pre><code>python scripts/validate.py --phase red</code></pre>
+<p>Expected: Errors: 0, Validation OK. Preserve the original records.</p>
+<h2 id="4-joint">4. JOINT</h2>
+<p>After both roles finish, share private copies as agreed. From the directory containing both folders (example names):</p>
+<pre><code>python blue-work/scripts/join_workspace.py --blue blue-work --red red-work --output joint-work
+cd joint-work</code></pre>
+<p>The script checks roles/session, copies BLUE and RED records and accepted common from RED, creates a new JOINT workspace and sets both team IDs. Expected: JOINT workspace ready. Complete joint/joint-review.md, remediation-log.md and lessons-learned.md and actual dates in session.yaml. Copy sklad-sekcji.example.yaml as sklad-sekcji.yaml and enter role rosters (names appear on the PDF cover; the YAML file is excluded from ZIP).</p>
+<h2 id="5-submit">5. Submit</h2>
+<pre><code>python scripts/validate.py --submit</code></pre>
+<p>The script validates all records, mandatory HANDOVER and links, then produces a JOINT PDF and documentation ZIP next to joint-work, e.g. CS-01-S02.pdf and CS-01-S02.zip. The PDF includes joint review, remediation/retests and lessons learned. Inspect both before submitting. --pack produces ZIP only; --phase joint checks without exporting. Validation does not establish truth of evidence.</p>
+<p><a href="/docs/en/STUDENT-GUIDE.html">File structure</a> · <a href="/docs/en/FAQ.html">FAQ</a> · <a href="https://github.com/cybersparing/cybersparring-template/blob/main/en/examples/sqlite-security/WALKTHROUGH.md">SQLite example</a></p>
+<p><a href="/docs/en/README.html#scripts">Script reference</a></p>
+</main></body></html>
